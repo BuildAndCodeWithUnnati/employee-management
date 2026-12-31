@@ -20,6 +20,10 @@ public class EmployeeService {
         return employeeRepository.save(e);
     }
 
+    public List<Employee> addEmployeeList(List<Employee> employees) {
+        return employeeRepository.saveAll(employees);
+    }
+
     public List<Employee> getAllEmployees(){
         return employeeRepository.findAll();
     }
@@ -31,6 +35,8 @@ public class EmployeeService {
     public Optional<Employee> updateEmployee(Long id, Employee employee){
 
         return employeeRepository.findById(id).map(existingEmployee->{
+            existingEmployee.setId(id);
+
             if (employee.getFirstname() != null) {
                 existingEmployee.setFirstname(employee.getFirstname());
             }

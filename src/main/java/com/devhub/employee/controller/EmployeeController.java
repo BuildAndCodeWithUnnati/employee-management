@@ -24,12 +24,21 @@ public class EmployeeController {
         return new ResponseEntity<>(employeeService.createEmployee(employee), HttpStatus.CREATED);
     }
 
+    @PostMapping("/addList")
+    public ResponseEntity<List<Employee>> addEmployeeList(@RequestBody List<Employee> employees){
+        List<Employee> savedEmployees =
+                employeeService.addEmployeeList(employees);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(savedEmployees);
+    }
+
     @GetMapping
     public ResponseEntity<List<Employee>> getAllEmployee(){
         return new ResponseEntity<>(employeeService.getAllEmployees(), HttpStatus.OK);
     }
 
-    @GetMapping("{/id}")
+    @GetMapping("{id}")
     public ResponseEntity<Employee> getEmployeeById(@PathVariable Long id){
 
         Optional<Employee> employee = employeeService.getEmployeeById(id);
@@ -37,13 +46,13 @@ public class EmployeeController {
         return employee.map(ResponseEntity::ok).orElseGet(()-> ResponseEntity.notFound().build());
     }
 
-    @PutMapping
+    @PutMapping("{id}")
     public ResponseEntity<Employee> updateEmployee(@PathVariable Long id, @RequestBody Employee employee){
         return employeeService.updateEmployee(id, employee)
                 .map(ResponseEntity::ok).orElseGet(()->ResponseEntity.notFound().build());
     }
 
-    @DeleteMapping("{/id}")
+    @DeleteMapping("{id}")
     public ResponseEntity<Void> deleteEmployee(@PathVariable Long id){
         boolean deleted = employeeService.deleteEmployee(id);
 
